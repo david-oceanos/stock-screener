@@ -1,5 +1,29 @@
 # Stock Screener Changelog
 
+## 2026-12-08 (fork) - Strict Minervini JSON screen
+
+### Added
+
+- `run_minervini_scan.py`: free-data screen of US stocks that writes `data/minervini/latest.json`. Bulk-downloads prices, so a full scan takes about a minute. Schema in `docs/MINERVINI_JSON.md`.
+- `src/data/rs_ratings.py`: loads 0-99 RS ratings from Fred6725/rs-log `rs_stocks.csv`, with a short-lived cache fallback and the publish date recorded.
+- `src/screening/vcp_calculators/`: VCP pattern, pivot proximity and volume calculators vendored from tradermonty/claude-trading-skills (MIT), imports changed only.
+- `src/screening/minervini.py`: the Trend Template and the adapter over those calculators, plus entry, stop, target and support levels.
+- `.github/workflows/minervini_scan.yml`: weekday run at 11:17 UTC that commits the JSON.
+- 107 tests.
+
+### Changed
+
+- **All 8 Trend Template criteria are required.** The template used to pass on 7 of 8.
+- **Criterion 8 is a real RS rating of 70 or more.** It was "the stock is in Phase 2". A stock with no rating now fails.
+- Criterion 6 is 25% above the 52-week low (was 30%). `--min-above-low 30` restores the old figure in the JSON screen.
+- `run_optimized_scan.py` and `scripts/run_full_market_scan.py` load the RS ratings and apply the same rule. The 10 RS points in the buy score now come from the rating.
+- VCP detection in the optimized scan uses the vendored calculators. `detect_vcp_pattern` in `phase_indicators.py` is left in place but no longer called by it.
+- The daily full-scan workflow is manual-only in this fork.
+
+### Fixed
+
+- The universe filter dropped every symbol ending in W, R or U and every name containing "SHARES" or "TRUST". That removed PLTR, UBER, NOW, PANW and PWR, most ADRs and all REITs: about a quarter of the stocks rated RS 70 or higher. The filter now uses the exchange's ETF flag, NASDAQ's five-letter suffix convention and the security name. The universe goes from about 3,730 to about 5,560 symbols.
+
 ## 2025-12-10 (Part 6) - Enhanced Risk/Reward Weighting for Growth
 
 ### Major Changes

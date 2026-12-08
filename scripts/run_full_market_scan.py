@@ -34,6 +34,7 @@ from src.screening.benchmark import (
 )
 from src.screening.signal_engine import score_buy_signal, score_sell_signal
 from src.data.fundamentals_fetcher import create_fundamental_snapshot
+from src.data.rs_ratings import RSDataError, load_rs_ratings
 
 logging.basicConfig(
     level=logging.INFO,
@@ -307,6 +308,11 @@ def main():
         buy_signals = []
         if signal_rec['should_generate_buys']:
             logger.info("Scoring buy signals...")
+            try:
+                rs_ratings = load_rs_ratings()
+            except RSDataError as e:
+                logger.error(f"RS ratings unavailable, no buy signals scored: {e}")
+                rs_ratings = None
             for analysis in results['analyses']:
                 if analysis['phase_info']['phase'] in [1, 2]:
                     buy_signal = score_buy_signal(
@@ -315,7 +321,8 @@ def main():
                         current_price=analysis['current_price'],
                         phase_info=analysis['phase_info'],
                         rs_series=analysis['rs_series'],
-                        fundamentals=analysis.get('fundamental_analysis')
+                        fundamentals=analysis.get('fundamental_analysis'),
+                        rs_rating=rs_ratings.rating(analysis['ticker']) if rs_ratings else None
                     )
 
                     if buy_signal['is_buy']:

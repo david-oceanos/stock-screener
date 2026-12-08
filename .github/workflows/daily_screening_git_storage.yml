@@ -1,11 +1,14 @@
 name: Daily Stock Screening (Git-Based Storage)
 
 on:
-  schedule:
-    # Run at 7am EST (12:00 UTC) on weekdays
-    - cron: '0 12 * * 1-5'
+  # The upstream schedule (12:00 UTC on weekdays) is switched off in this fork.
+  # This hour-long scan publishes through a signed auto-merging PR, which needs
+  # branch protection and secrets the fork does not have. The scheduled job here
+  # is minervini_scan.yml. To bring this one back, restore:
+  #   schedule:
+  #     - cron: '0 12 * * 1-5'
 
-  # Allow manual triggering
+  # Manual triggering only
   workflow_dispatch:
     inputs:
       force_full_refresh:

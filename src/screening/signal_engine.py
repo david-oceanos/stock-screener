@@ -100,7 +100,8 @@ def score_buy_signal(
     phase_info: Dict,
     rs_series: pd.Series,
     fundamentals: Optional[Dict] = None,
-    vcp_data: Optional[Dict] = None
+    vcp_data: Optional[Dict] = None,
+    rs_rating: Optional[float] = None
 ) -> Dict[str, any]:
     """Score a buy signal for swing/position trading (NOT day trading).
 
@@ -125,6 +126,8 @@ def score_buy_signal(
         rs_series: Relative strength series
         fundamentals: Optional fundamental analysis
         vcp_data: Optional VCP pattern analysis
+        rs_rating: 0-99 RS rating (Fred6725/rs-log). Required to pass the
+            Trend Template; a stock with no rating is never a buy.
 
     Returns:
         Dict with buy signal score and details
@@ -145,9 +148,11 @@ def score_buy_signal(
     # Validate Minervini Trend Template (SEPA)
     # This is the core entry criteria from "Trade Like a Stock Market Wizard"
     sma_200 = calculate_sma(price_data['Close'], 200)
-    minervini = validate_minervini_trend_template(current_price, phase_info, sma_200)
+    minervini = validate_minervini_trend_template(
+        current_price, phase_info, sma_200, rs_rating=rs_rating
+    )
 
-    # STRICT FILTER: Must pass at least 7 of 8 Minervini criteria
+    # STRICT FILTER: all 8 Minervini criteria, including a real RS rating of 70+
     if not minervini['passes_template']:
         return {
             'ticker': ticker,
@@ -440,7 +445,23 @@ def score_buy_signal(
 
     rs_score = 0
 
-    if len(rs_series) >= 20 and not rs_series.isna().all():
+    if rs_rating is not None:
+        # Real RS rating. The template already required 70+, so the 10 points
+        # run from 5 at RS 70 to 10 at RS 99. The slope vs SPY is kept in the
+        # details for context but no longer drives the score.
+        details['rs_rating'] = int(rs_rating)
+        if len(rs_series) >= 20 and not rs_series.isna().all():
+            details['rs_slope'] = round(calculate_rs_slope(rs_series, 20), 3)
+        else:
+            details['rs_slope'] = None
+        rs_score = min(10, max(0, 5 + (rs_rating - 70) / 29 * 5))
+        if rs_rating >= 90:
+            reasons.append(f'✓ RS rating {int(rs_rating)} (market leader)')
+        elif rs_rating >= 80:
+            reasons.append(f'✓ RS rating {int(rs_rating)} (strong)')
+        else:
+            reasons.append(f'RS rating {int(rs_rating)} (meets the 70 minimum)')
+    elif len(rs_series) >= 20 and not rs_series.isna().all():
         rs_slope = calculate_rs_slope(rs_series, 20)
         details['rs_slope'] = round(rs_slope, 3)
 

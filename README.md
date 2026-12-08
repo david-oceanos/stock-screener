@@ -2,6 +2,8 @@
 
 A daily US stock screener that automates Mark Minervini's published Trend Template. It finds Phase 2 uptrends, checks relative strength against SPY and a fundamentals screen, then proposes a stop loss and risk/reward for each buy signal. The method is Minervini's, not mine; see [Credit](#credit).
 
+> **This is a fork of [RyanJHamby/stock-screener](https://github.com/RyanJHamby/stock-screener).** It adds a strict, free-data Minervini screen that writes JSON: all eight Trend Template criteria are required, criterion 8 uses real 0-99 RS ratings from Fred6725/rs-log, and candidates get VCP contraction and pivot detection. See [Minervini JSON screen](#minervini-json-screen). The badges and results below describe the upstream project.
+
 [![Tests](https://github.com/RyanJHamby/stock-screener/actions/workflows/tests.yml/badge.svg)](https://github.com/RyanJHamby/stock-screener/actions/workflows/tests.yml)
 [![Daily Scan](https://github.com/RyanJHamby/stock-screener/actions/workflows/daily_screening_git_storage.yml/badge.svg)](https://github.com/RyanJHamby/stock-screener/actions/workflows/daily_screening_git_storage.yml)
 [![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/)
@@ -18,10 +20,28 @@ pip install -r requirements.txt
 just scan-test      # small scan; needs network access
 ```
 
+## Minervini JSON screen
+
+```bash
+pip install -r requirements-minervini.txt
+python run_minervini_scan.py            # writes data/minervini/latest.json and summary.json
+```
+
+- Screens US-listed stocks and keeps only those passing **all eight** Trend Template criteria.
+- Criterion 8 is a real RS rating of 70 or more, read from [Fred6725/rs-log](https://github.com/Fred6725/rs-log). A stock with no rating fails.
+- Finds VCP contractions and the pivot for each candidate, using calculators vendored from [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills), and derives entry, stop, target and support.
+- Checks SPX, QQQ and IWM for market direction.
+- Prices come from yfinance. No API keys, no paid data.
+- `.github/workflows/minervini_scan.yml` runs it at 11:17 UTC on weekdays and commits the JSON.
+
+A full scan prices about 1,400 stocks in roughly a minute. Schema, flags and limits: [docs/MINERVINI_JSON.md](docs/MINERVINI_JSON.md).
+
+The original scan (`run_optimized_scan.py`, below) uses the same RS ratings, the same eight-of-eight rule and the same VCP calculators, so the two paths agree.
+
 ## What it does
 
 - Fetches the NASDAQ/NYSE universe and one year of daily prices (yfinance).
-- Classifies each stock into one of four trend phases and scores relative strength against SPY.
+- Classifies each stock into one of four trend phases and reads its 0-99 RS rating from rs-log.
 - Scores fundamentals (revenue, EPS, inventory) for Phase 1 and 2 stocks.
 - Emits ranked buy and sell signals, with a stop loss and risk/reward for each buy.
 - Only emits buy signals when the market itself is healthy (SPY phase and breadth).
@@ -67,16 +87,18 @@ graph LR
     L --> O
 ```
 
-A buy signal requires a Phase 2 stock that passes 7 of Minervini's 8 Trend Template criteria:
+A buy signal requires a Phase 2 stock that passes all 8 of Minervini's Trend Template criteria:
 
 1. Price above the 150 and 200 SMA
 2. 150 SMA above the 200 SMA
 3. 200 SMA rising for at least a month
-4. 50 SMA above 150 SMA above 200 SMA
+4. 50 SMA above the 150 SMA and the 200 SMA
 5. Price above the 50 SMA
-6. Price at least 30% above the 52-week low
+6. Price at least 25% above the 52-week low
 7. Price within 25% of the 52-week high
-8. Relative strength slope of +0.15 or more
+8. RS rating of 70 or higher (Fred6725/rs-log)
+
+Upstream passed a stock on 7 of 8, used 30% for criterion 6 and stood in "the stock is in Phase 2" for criterion 8. This fork requires all 8 and a real RS rating.
 
 Details: [methodology](docs/METHODOLOGY.md), [scoring and stop loss](docs/TECHNICAL_DETAILS.md), [position management](docs/POSITION_MANAGEMENT.md), [roadmap ideas](docs/ROADMAP.md).
 
@@ -108,6 +130,10 @@ All optional, set in `.env` (see [.env.example](.env.example)):
 ## Credit
 
 The ideas here are not mine.
+
+- **Ryan Hamby**: the original [stock-screener](https://github.com/RyanJHamby/stock-screener) this fork is built on (MIT).
+- **Fred6725**: the daily RS ratings in [rs-log](https://github.com/Fred6725/rs-log), read at scan time.
+- **TraderMonty**: the VCP pattern, pivot proximity and volume calculators from [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) (MIT), vendored in `src/screening/vcp_calculators/` with their licence.
 
 - **Mark Minervini**: the Trend Template, the Stage 2 buy criteria, pivot-point entries and the risk approach, from *Trade Like a Stock Market Wizard* (2013) and *Think & Trade Like a Champion* (2017).
 - **Stan Weinstein**: the four-stage market cycle behind the phase classification (*Secrets for Profiting in Bull and Bear Markets*).

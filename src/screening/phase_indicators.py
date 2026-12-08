@@ -16,6 +16,8 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
+from .minervini import DEFAULT_THRESHOLDS, TemplateThresholds, check_trend_template
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -448,128 +450,70 @@ def classify_phase(price_data: pd.DataFrame, current_price: float) -> Dict[str, 
 def validate_minervini_trend_template(
     current_price: float,
     phase_info: Dict,
-    sma_200_series: pd.Series
+    sma_200_series: pd.Series,
+    rs_rating: Optional[float] = None,
+    thresholds: TemplateThresholds = DEFAULT_THRESHOLDS,
 ) -> Dict[str, any]:
-    """Validate Minervini Trend Template (SEPA - Specific Entry Point Analysis).
+    """Validate Minervini's Trend Template. All eight criteria must pass.
 
-    Based on Mark Minervini's methodology from "Trade Like a Stock Market Wizard"
-    and "Think & Trade Like a Champion".
+    1. Price above the 150-day and 200-day SMA
+    2. 150-day SMA above the 200-day SMA
+    3. 200-day SMA rising for at least one month
+    4. 50-day SMA above the 150-day and 200-day SMA
+    5. Price above the 50-day SMA
+    6. Price at least 25% above the 52-week low
+    7. Price within 25% of the 52-week high
+    8. RS rating of 70 or higher
 
-    The Trend Template identifies stocks in confirmed Stage 2 uptrends with:
-    1. Price > 150 SMA AND 200 SMA
-    2. 150 SMA > 200 SMA
-    3. 200 SMA trending up for at least 1 month (preferably 4-5 months)
-    4. 50 SMA > 150 SMA > 200 SMA (strongest configuration)
-    5. Price > 50 SMA
-    6. Price at least 30% above 52-week low
-    7. Price within 25% of 52-week high (the closer the better)
-    8. RS Rating 70+ (IBD-style, we use RS slope as proxy)
+    Criterion 8 takes a real 0-99 RS rating (see ``src/data/rs_ratings.py``).
+    It used to be approximated by "the stock is in Phase 2", and the template
+    used to pass on 7 of 8. Neither holds now: an unknown RS rating fails
+    criterion 8, and one failed criterion fails the template.
+
+    The logic itself lives in ``minervini.check_trend_template`` so this path
+    and the JSON screen cannot drift apart.
 
     Args:
         current_price: Current stock price
-        phase_info: Phase classification dict (must include sma_50, sma_150, sma_200, etc.)
-        sma_200_series: Full 200 SMA series for slope calculation
+        phase_info: Phase classification dict (sma_50, sma_150, sma_200,
+            week_52_high, week_52_low)
+        sma_200_series: Full 200 SMA series, used for the one-month comparison
+        rs_rating: 0-99 RS rating, or None if the stock has none
+        thresholds: Template cut-offs
 
     Returns:
-        Dict with:
-        - passes_template: bool
-        - criteria_passed: int (0-8)
-        - criteria_details: Dict of each criterion
-        - template_score: int (0-100)
+        Dict with passes_template, criteria_passed, criteria_total,
+        template_score, criteria_details and failed_criteria
     """
-    sma_50 = phase_info.get('sma_50', 0)
-    sma_150 = phase_info.get('sma_150', 0)
-    sma_200 = phase_info.get('sma_200', 0)
-    week_52_high = phase_info.get('week_52_high', 0)
-    week_52_low = phase_info.get('week_52_low', 0)
+    lookback = thresholds.sma200_rising_sessions
+    sma_200_month_ago = None
+    if sma_200_series is not None and len(sma_200_series) > lookback:
+        sma_200_month_ago = sma_200_series.iloc[-1 - lookback]
 
-    criteria = {}
-    passed_count = 0
+    result = check_trend_template(
+        price=current_price,
+        sma_50=phase_info.get('sma_50'),
+        sma_150=phase_info.get('sma_150'),
+        sma_200=phase_info.get('sma_200'),
+        sma_200_month_ago=sma_200_month_ago,
+        high_52w=phase_info.get('week_52_high'),
+        low_52w=phase_info.get('week_52_low'),
+        rs_rating=rs_rating,
+        thresholds=thresholds,
+    )
 
-    # Criterion 1: Price > 150 SMA AND 200 SMA
-    c1 = current_price > sma_150 and current_price > sma_200
-    criteria['price_above_150_200'] = c1
-    if c1:
-        passed_count += 1
-
-    # Criterion 2: 150 SMA > 200 SMA
-    c2 = sma_150 > sma_200
-    criteria['sma_150_above_200'] = c2
-    if c2:
-        passed_count += 1
-
-    # Criterion 3: 200 SMA trending up for at least 1 month
-    # Calculate 200 SMA slope over 20 days (1 month)
-    if len(sma_200_series) >= 20:
-        sma_200_1mo_ago = sma_200_series.iloc[-20]
-        sma_200_now = sma_200_series.iloc[-1]
-        sma_200_rising = sma_200_now > sma_200_1mo_ago
-    else:
-        sma_200_rising = phase_info.get('slope_200', 0) > 0
-
-    c3 = sma_200_rising
-    criteria['sma_200_rising'] = c3
-    if c3:
-        passed_count += 1
-
-    # Criterion 4: 50 SMA > 150 SMA (strongest configuration)
-    c4 = sma_50 > sma_150
-    criteria['sma_50_above_150'] = c4
-    if c4:
-        passed_count += 1
-
-    # Criterion 5: Price > 50 SMA
-    c5 = current_price > sma_50
-    criteria['price_above_50'] = c5
-    if c5:
-        passed_count += 1
-
-    # Criterion 6: Price at least 30% above 52-week low
-    if week_52_low > 0:
-        distance_from_52w_low = ((current_price - week_52_low) / week_52_low) * 100
-        c6 = distance_from_52w_low >= 30
-        criteria['price_30pct_above_52w_low'] = c6
-        criteria['distance_from_52w_low_pct'] = round(distance_from_52w_low, 1)
-    else:
-        c6 = False
-        criteria['price_30pct_above_52w_low'] = c6
-        criteria['distance_from_52w_low_pct'] = 0
-
-    if c6:
-        passed_count += 1
-
-    # Criterion 7: Price within 25% of 52-week high
-    if week_52_high > 0:
-        distance_from_52w_high = ((week_52_high - current_price) / week_52_high) * 100
-        c7 = distance_from_52w_high <= 25
-        criteria['price_near_52w_high'] = c7
-        criteria['distance_from_52w_high_pct'] = round(distance_from_52w_high, 1)
-    else:
-        c7 = False
-        criteria['price_near_52w_high'] = c7
-        criteria['distance_from_52w_high_pct'] = 100
-
-    if c7:
-        passed_count += 1
-
-    # Criterion 8: Phase must be 2 (our proxy for confirmed uptrend)
-    c8 = phase_info.get('phase') == 2
-    criteria['confirmed_stage_2'] = c8
-    if c8:
-        passed_count += 1
-
-    # Template score (0-100)
-    template_score = int((passed_count / 8) * 100)
-
-    # Passes template if 7 or 8 criteria met (Minervini uses strict standards)
-    passes_template = passed_count >= 7
+    criteria_details = dict(result['criteria'])
+    criteria_details['distance_from_52w_low_pct'] = result['values']['pct_above_52w_low']
+    criteria_details['distance_from_52w_high_pct'] = result['values']['pct_below_52w_high']
+    criteria_details['rs_rating'] = result['values']['rs_rating']
 
     return {
-        'passes_template': passes_template,
-        'criteria_passed': passed_count,
-        'criteria_total': 8,
-        'template_score': template_score,
-        'criteria_details': criteria
+        'passes_template': result['passed'],
+        'criteria_passed': result['criteria_passed'],
+        'criteria_total': result['criteria_total'],
+        'template_score': int(result['criteria_passed'] / result['criteria_total'] * 100),
+        'criteria_details': criteria_details,
+        'failed_criteria': result['failed'],
     }
 
 

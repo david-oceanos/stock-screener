@@ -1,0 +1,80 @@
+name: Minervini Scan (JSON)
+
+# Strict 8-of-8 Trend Template + VCP screen of US stocks. Writes
+# data/minervini/latest.json and commits it, so anything that can read a raw
+# GitHub URL can pick up the day's candidates.
+#
+# Free data only: yfinance prices and Fred6725/rs-log RS ratings. No secrets.
+
+on:
+  schedule:
+    # 11:17 UTC, Monday to Friday. US markets are shut, so the newest bar is the
+    # previous session's close. That is 11:17 in London in winter and 12:17 in
+    # summer, clear of a 14:00 London deadline even when GitHub starts the job
+    # late. An off-the-hour minute is used because scheduled runs queue up at :00.
+    - cron: '17 11 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      min_rs:
+        description: 'Minimum RS rating for criterion 8'
+        required: false
+        default: '70'
+
+concurrency:
+  group: minervini-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: write  # commit data/minervini/latest.json and summary.json
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements-minervini.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-minervini.txt
+
+      - name: Run Minervini scan
+        env:
+          MIN_RS: ${{ github.event.inputs.min_rs || '70' }}
+        run: python run_minervini_scan.py --min-rs "$MIN_RS"
+
+      # A failed scan exits non-zero above and never reaches this step, so the
+      # last good latest.json and summary.json stay in place and their
+      # generated_at shows their age.
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/minervini/latest.json data/minervini/summary.json
+          if git diff --cached --quiet; then
+            echo "No change to the scan output"
+          else
+            git commit -m "chore: minervini scan $(date -u +%F)"
+            git push
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: minervini-scan-${{ github.run_id }}
+          path: |
+            data/minervini/latest.json
+            data/minervini/summary.json
+          if-no-files-found: warn
+          retention-days: 30
