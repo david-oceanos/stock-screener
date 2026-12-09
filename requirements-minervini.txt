@@ -4,3 +4,7 @@ yfinance==1.8.0
 pandas==3.1.1
 numpy==2.5.5
 requests==2.34.2
+# The scan does not use a database, but importing anything under src.data
+# runs src/data/__init__.py, which loads the storage module.
+sqlalchemy==2.1.9
+python-dotenv==1.2.4
