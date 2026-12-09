@@ -22,7 +22,8 @@ import yfinance as yf
 from src.data.fetcher import YahooFinanceFetcher
 from src.data.fundamentals_fetcher import fetch_quarterly_financials, analyze_fundamentals_for_signal
 from src.data.git_storage_fetcher import GitStorageFetcher
-from ..screening.phase_indicators import classify_phase, calculate_relative_strength, detect_vcp_pattern
+from ..screening.phase_indicators import classify_phase, calculate_relative_strength
+from ..screening.minervini import analyze_vcp, to_legacy_vcp_data
 
 logging.basicConfig(
     level=logging.INFO,
@@ -41,7 +42,8 @@ class OptimizedBatchProcessor:
         max_workers: int = 3,  # Conservative: 3 workers
         rate_limit_delay: float = 0.5,  # 0.5 sec = 2 TPS per worker
         batch_size: int = 100,
-        use_git_storage: bool = False  # Use Git-based fundamental storage
+        use_git_storage: bool = False,  # Use Git-based fundamental storage
+        rs_ratings=None  # RSRatings from src.data.rs_ratings (Trend Template criterion 8)
     ):
         """Initialize optimized processor.
 
@@ -52,7 +54,10 @@ class OptimizedBatchProcessor:
             rate_limit_delay: Delay per worker (0.5 = 2 TPS)
             batch_size: Save progress frequency
             use_git_storage: Use Git-based storage for fundamentals (recommended)
+            rs_ratings: Loaded RS ratings. Without them no stock can pass the
+                Trend Template, so no buy signals are produced.
         """
+        self.rs_ratings = rs_ratings
         self.fetcher = YahooFinanceFetcher(cache_dir=cache_dir)
         self.git_fetcher = GitStorageFetcher() if use_git_storage else None
         self.use_git_storage = use_git_storage
@@ -282,10 +287,14 @@ class OptimizedBatchProcessor:
                 period=63
             )
 
-            # VCP pattern detection (only for Phase 1/2 - base building or breakout)
+            # RS rating (0-99) for Trend Template criterion 8
+            rs_rating = self.rs_ratings.rating(ticker) if self.rs_ratings is not None else None
+
+            # VCP contraction and pivot detection (only for Phase 1/2), using the
+            # calculators vendored from tradermonty/claude-trading-skills
             vcp_data = {}
             if phase in [1, 2]:
-                vcp_data = detect_vcp_pattern(price_data, current_price, phase_info)
+                vcp_data = to_legacy_vcp_data(analyze_vcp(price_data, current_price), price_data)
                 logger.debug(f"{ticker}: VCP analysis - {vcp_data.get('pattern_details', 'N/A')}")
 
             # Fundamentals (only for Phase 1/2)
@@ -307,6 +316,7 @@ class OptimizedBatchProcessor:
                 'avg_volume': avg_volume,
                 'phase_info': phase_info,
                 'rs_series': rs_series,
+                'rs_rating': rs_rating,
                 'vcp_data': vcp_data,  # Added VCP analysis
                 'quarterly_data': quarterly_data,
                 'fundamental_analysis': fundamental_analysis

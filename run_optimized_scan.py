@@ -32,6 +32,7 @@ from src.screening.benchmark import (
 )
 from src.screening.signal_engine import score_buy_signal, score_sell_signal
 from src.data.enhanced_fundamentals import EnhancedFundamentalsFetcher
+from src.data.rs_ratings import RSDataError, load_rs_ratings
 
 logging.basicConfig(
     level=logging.INFO,
@@ -141,7 +142,9 @@ def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, outpu
                 output.append(f"Breakout: ${signal['breakout_price']:.2f}")
 
             details = signal.get('details', {})
-            if 'rs_slope' in details:
+            if details.get('rs_rating') is not None:
+                output.append(f"RS Rating: {details['rs_rating']} (rs-log, 0-99)")
+            if details.get('rs_slope') is not None:
                 rs_slope = details['rs_slope']
                 # RS emoji (green = good, yellow = ok, red = bad)
                 if rs_slope > 0.5:
@@ -316,6 +319,14 @@ def main():
     elif args.use_fmp:
         logger.warning("--use-fmp specified but FMP_API_KEY not set. Using yfinance only.")
 
+    # RS ratings drive Trend Template criterion 8. Without them nothing can
+    # pass, so stop here rather than run an hour-long scan with no buys.
+    try:
+        rs_ratings = load_rs_ratings()
+    except RSDataError as e:
+        logger.error(f"RS ratings unavailable, scan aborted: {e}")
+        sys.exit(1)
+
     try:
         # Fetch universe
         universe_fetcher = USStockUniverseFetcher()
@@ -336,7 +347,8 @@ def main():
         processor = OptimizedBatchProcessor(
             max_workers=args.workers,
             rate_limit_delay=args.delay,
-            use_git_storage=args.git_storage
+            use_git_storage=args.git_storage,
+            rs_ratings=rs_ratings
         )
 
         if args.git_storage:
@@ -375,7 +387,8 @@ def main():
                         phase_info=analysis['phase_info'],
                         rs_series=analysis['rs_series'],
                         fundamentals=analysis.get('quarterly_data'),  # Pass raw quarterly data, not analyzed
-                        vcp_data=analysis.get('vcp_data')  # Added VCP data
+                        vcp_data=analysis.get('vcp_data'),  # Added VCP data
+                        rs_rating=analysis.get('rs_rating')
                     )
                     if signal['is_buy']:
                         # Use FMP for enhanced snapshot if requested and available

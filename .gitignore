@@ -44,3 +44,6 @@ data/*
 !data/daily_scans/**
 !data/position_reports/
 !data/position_reports/**
+!data/minervini/
+!data/minervini/**
+data/minervini/adhoc/
