@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "generated_at": "2026-12-09T22:26:41Z",
+ "generated_at": "2026-12-10T12:44:26Z",
  "market": "US",
  "scope": "full",
  "price_date": "2026-12-09",
@@ -16,10 +16,10 @@
   "rs_ratings": {
    "provider": "Fred6725/rs-log",
    "url": "https://raw.githubusercontent.com/Fred6725/rs-log/main/output/rs_stocks.csv",
-   "as_of": "2026-12-09",
-   "commit_date": "2026-12-09T07:54:28Z",
+   "as_of": "2026-12-10",
+   "commit_date": "2026-12-10T11:29:32Z",
    "age_days": 0,
-   "rows": 6000,
+   "rows": 5997,
    "from_cache": false,
    "dropped_non_us": 0,
    "warnings": []
@@ -92,52 +92,52 @@
  },
  "universe": {
   "source": "US listings with an RS rating",
-  "listed": 5594,
-  "with_rs_rating": 5388,
-  "without_rs_rating": 206,
-  "below_rs_minimum_not_priced": 3648,
-  "illiquid_on_rs_snapshot_not_priced": 348,
-  "priced": 1392,
+  "listed": 5593,
+  "with_rs_rating": 5385,
+  "without_rs_rating": 208,
+  "below_rs_minimum_not_priced": 3646,
+  "illiquid_on_rs_snapshot_not_priced": 359,
+  "priced": 1380,
   "price_data_missing": 0,
   "insufficient_history": 18,
   "below_min_price": 24,
-  "below_min_volume": 158,
-  "failed_trend_template": 709,
-  "passed_trend_template": 483
+  "below_min_volume": 143,
+  "failed_trend_template": 711,
+  "passed_trend_template": 484
  },
  "trend_template_failures": {
   "note": "Counts among priced stocks only. Stocks failing one criterion are not candidates; they are counted here, not listed.",
   "by_criterion": {
-   "c1_price_above_sma150_and_sma200": 204,
-   "c2_sma150_above_sma200": 222,
-   "c3_sma200_rising_1_month": 194,
-   "c4_sma50_above_sma150_and_sma200": 327,
-   "c5_price_above_sma50": 303,
+   "c1_price_above_sma150_and_sma200": 201,
+   "c2_sma150_above_sma200": 228,
+   "c3_sma200_rising_1_month": 205,
+   "c4_sma50_above_sma150_and_sma200": 339,
+   "c5_price_above_sma50": 290,
    "c6_price_25pct_above_52w_low": 128,
-   "c7_price_within_25pct_of_52w_high": 165,
+   "c7_price_within_25pct_of_52w_high": 171,
    "c8_rs_rating_70_plus": 0
   },
   "failed_exactly_one": {
    "c1_price_above_sma150_and_sma200": 0,
    "c2_sma150_above_sma200": 48,
-   "c3_sma200_rising_1_month": 18,
+   "c3_sma200_rising_1_month": 19,
    "c4_sma50_above_sma150_and_sma200": 67,
-   "c5_price_above_sma50": 108,
+   "c5_price_above_sma50": 107,
    "c6_price_25pct_above_52w_low": 17,
    "c7_price_within_25pct_of_52w_high": 9,
    "c8_rs_rating_70_plus": 0
   }
  },
  "summary": {
-  "candidates": 483,
+  "candidates": 484,
   "valid_vcp": 10,
   "by_trigger_hint": {
    "at_trigger": 62,
    "extended": 54,
-   "invalidated": 7,
+   "invalidated": 6,
    "near_trigger": 115,
-   "triggered": 85,
-   "watching": 160
+   "triggered": 86,
+   "watching": 161
   },
   "vcp_setups": [
    {
@@ -145,7 +145,7 @@
     "exchange": "NASDAQ",
     "industry": "Specialty Industrial Machinery",
     "price": 331.47,
-    "rs_rating": 86,
+    "rs_rating": 85,
     "setup": "vcp",
     "trigger_hint": "at_trigger",
     "pattern": "T1 9.8% → T2 5.8%",
@@ -158,27 +158,27 @@
     "structure_wider_than_max_risk": true,
     "volume_dry_up_ratio": 0.999,
     "breakout_volume_detected": false,
-    "rank_score": 72.9
+    "rank_score": 72.7
    },
    {
-    "ticker": "YEXT",
+    "ticker": "PBA",
     "exchange": "NYSE",
-    "industry": "Software - Application",
-    "price": 7.82,
-    "rs_rating": 96,
+    "industry": "Oil & Gas Midstream",
+    "price": 52.29,
+    "rs_rating": 84,
     "setup": "vcp",
-    "trigger_hint": "near_trigger",
-    "pattern": "T1 24.1% → T2 13.4%",
-    "distance_from_pivot_pct": -2.86,
-    "entry": 8.05,
-    "stop": 7.65,
-    "risk_pct": 5.0,
-    "target": 9.66,
-    "support": 6.97,
-    "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 0.984,
+    "trigger_hint": "triggered",
+    "pattern": "T1 8.7% → T2 3.9%",
+    "distance_from_pivot_pct": 4.98,
+    "entry": 49.81,
+    "stop": 47.38,
+    "risk_pct": 4.88,
+    "target": 59.77,
+    "support": 47.86,
+    "structure_wider_than_max_risk": false,
+    "volume_dry_up_ratio": 0.683,
     "breakout_volume_detected": false,
-    "rank_score": 71.1
+    "rank_score": 71.2
    },
    {
     "ticker": "SOLV",
@@ -201,31 +201,31 @@
     "rank_score": 71.1
    },
    {
-    "ticker": "PBA",
+    "ticker": "YEXT",
     "exchange": "NYSE",
-    "industry": "Oil & Gas Midstream",
-    "price": 52.29,
-    "rs_rating": 83,
+    "industry": "Software - Application",
+    "price": 7.82,
+    "rs_rating": 93,
     "setup": "vcp",
-    "trigger_hint": "triggered",
-    "pattern": "T1 8.7% → T2 3.9%",
-    "distance_from_pivot_pct": 4.98,
-    "entry": 49.81,
-    "stop": 47.38,
-    "risk_pct": 4.88,
-    "target": 59.77,
-    "support": 47.86,
-    "structure_wider_than_max_risk": false,
-    "volume_dry_up_ratio": 0.684,
+    "trigger_hint": "near_trigger",
+    "pattern": "T1 24.1% → T2 13.4%",
+    "distance_from_pivot_pct": -2.86,
+    "entry": 8.05,
+    "stop": 7.65,
+    "risk_pct": 5.0,
+    "target": 9.66,
+    "support": 6.97,
+    "structure_wider_than_max_risk": true,
+    "volume_dry_up_ratio": 0.984,
     "breakout_volume_detected": false,
-    "rank_score": 71.0
+    "rank_score": 70.5
    },
    {
     "ticker": "VRTX",
     "exchange": "NASDAQ",
     "industry": "Biotechnology",
     "price": 541.07,
-    "rs_rating": 80,
+    "rs_rating": 81,
     "setup": "vcp",
     "trigger_hint": "near_trigger",
     "pattern": "T1 13.6% → T2 9.7%",
@@ -238,7 +238,7 @@
     "structure_wider_than_max_risk": true,
     "volume_dry_up_ratio": 1.05,
     "breakout_volume_detected": false,
-    "rank_score": 63.4
+    "rank_score": 63.6
    },
    {
     "ticker": "GEN",
@@ -256,7 +256,7 @@
     "target": 37.44,
     "support": 28.88,
     "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 1.368,
+    "volume_dry_up_ratio": 1.367,
     "breakout_volume_detected": false,
     "rank_score": 63.2
    }
@@ -381,26 +381,6 @@
     "volume_dry_up_ratio": 1.025,
     "breakout_volume_detected": false,
     "rank_score": 45.8
-   },
-   {
-    "ticker": "RPD",
-    "exchange": "NASDAQ",
-    "industry": "Software - Infrastructure",
-    "price": 16.85,
-    "rs_rating": 99,
-    "setup": "trend_template_only",
-    "trigger_hint": "near_trigger",
-    "pattern": "T1 24.2%",
-    "distance_from_pivot_pct": -4.86,
-    "entry": 17.71,
-    "stop": 16.82,
-    "risk_pct": 5.0,
-    "target": 21.25,
-    "support": 13.43,
-    "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 0.851,
-    "breakout_volume_detected": false,
-    "rank_score": 53.8
    },
    {
     "ticker": "SG",
@@ -558,29 +538,9 @@
     "target": 11.34,
     "support": 7.65,
     "structure_wider_than_max_risk": false,
-    "volume_dry_up_ratio": 1.125,
+    "volume_dry_up_ratio": 1.124,
     "breakout_volume_detected": false,
     "rank_score": 45.5
-   },
-   {
-    "ticker": "SGRY",
-    "exchange": "NASDAQ",
-    "industry": "Medical Care Facilities",
-    "price": 25.8,
-    "rs_rating": 98,
-    "setup": "trend_template_only",
-    "trigger_hint": "near_trigger",
-    "pattern": null,
-    "distance_from_pivot_pct": -4.69,
-    "entry": 27.07,
-    "stop": 25.72,
-    "risk_pct": 5.0,
-    "target": 32.48,
-    "support": 21.5,
-    "structure_wider_than_max_risk": false,
-    "volume_dry_up_ratio": 0.346,
-    "breakout_volume_detected": false,
-    "rank_score": 57.3
    },
    {
     "ticker": "PLSE",
@@ -601,6 +561,86 @@
     "volume_dry_up_ratio": 0.73,
     "breakout_volume_detected": false,
     "rank_score": 48.5
+   },
+   {
+    "ticker": "RPD",
+    "exchange": "NASDAQ",
+    "industry": "Software - Infrastructure",
+    "price": 16.85,
+    "rs_rating": 98,
+    "setup": "trend_template_only",
+    "trigger_hint": "near_trigger",
+    "pattern": "T1 24.2%",
+    "distance_from_pivot_pct": -4.86,
+    "entry": 17.71,
+    "stop": 16.82,
+    "risk_pct": 5.0,
+    "target": 21.25,
+    "support": 13.43,
+    "structure_wider_than_max_risk": true,
+    "volume_dry_up_ratio": 0.851,
+    "breakout_volume_detected": false,
+    "rank_score": 53.5
+   },
+   {
+    "ticker": "LILAK",
+    "exchange": "NASDAQ",
+    "industry": "Telecom Services",
+    "price": 10.41,
+    "rs_rating": 97,
+    "setup": "trend_template_only",
+    "trigger_hint": "at_trigger",
+    "pattern": "T1 16.0%",
+    "distance_from_pivot_pct": -0.1,
+    "entry": 10.42,
+    "stop": 9.9,
+    "risk_pct": 5.0,
+    "target": 12.5,
+    "support": 8.76,
+    "structure_wider_than_max_risk": true,
+    "volume_dry_up_ratio": 0.831,
+    "breakout_volume_detected": false,
+    "rank_score": 57.1
+   },
+   {
+    "ticker": "U",
+    "exchange": "NYSE",
+    "industry": "Software - Application",
+    "price": 54.15,
+    "rs_rating": 97,
+    "setup": "trend_template_only",
+    "trigger_hint": "triggered",
+    "pattern": null,
+    "distance_from_pivot_pct": 0.33,
+    "entry": 53.97,
+    "stop": 51.27,
+    "risk_pct": 5.0,
+    "target": 64.76,
+    "support": 46.09,
+    "structure_wider_than_max_risk": false,
+    "volume_dry_up_ratio": 0.781,
+    "breakout_volume_detected": false,
+    "rank_score": 57.1
+   },
+   {
+    "ticker": "LILA",
+    "exchange": "NASDAQ",
+    "industry": "Telecom Services",
+    "price": 10.39,
+    "rs_rating": 97,
+    "setup": "trend_template_only",
+    "trigger_hint": "triggered",
+    "pattern": "T1 15.4%",
+    "distance_from_pivot_pct": 0.58,
+    "entry": 10.33,
+    "stop": 9.81,
+    "risk_pct": 5.0,
+    "target": 12.4,
+    "support": 8.74,
+    "structure_wider_than_max_risk": true,
+    "volume_dry_up_ratio": 0.948,
+    "breakout_volume_detected": false,
+    "rank_score": 57.1
    },
    {
     "ticker": "ARDT",
@@ -638,7 +678,7 @@
     "target": 35.88,
     "support": 19.78,
     "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 0.733,
+    "volume_dry_up_ratio": 0.73,
     "breakout_volume_detected": false,
     "rank_score": 57.1
    },
@@ -663,24 +703,24 @@
     "rank_score": 55.6
    },
    {
-    "ticker": "SENS",
+    "ticker": "ULCC",
     "exchange": "NASDAQ",
-    "industry": "Medical Devices",
-    "price": 10.83,
+    "industry": "Airlines",
+    "price": 8.4,
     "rs_rating": 97,
     "setup": "trend_template_only",
-    "trigger_hint": "triggered",
-    "pattern": "T1 31.9%",
-    "distance_from_pivot_pct": 1.79,
-    "entry": 10.64,
-    "stop": 10.11,
+    "trigger_hint": "at_trigger",
+    "pattern": "T1 12.4%",
+    "distance_from_pivot_pct": -1.52,
+    "entry": 8.53,
+    "stop": 8.1,
     "risk_pct": 5.0,
-    "target": 12.77,
-    "support": 7.25,
+    "target": 10.24,
+    "support": 7.47,
     "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 0.876,
-    "breakout_volume_detected": true,
-    "rank_score": 62.1
+    "volume_dry_up_ratio": 0.942,
+    "breakout_volume_detected": false,
+    "rank_score": 57.1
    },
    {
     "ticker": "CON",
@@ -721,46 +761,6 @@
     "volume_dry_up_ratio": 0.802,
     "breakout_volume_detected": false,
     "rank_score": 57.1
-   },
-   {
-    "ticker": "TGTX",
-    "exchange": "NASDAQ",
-    "industry": "Biotechnology",
-    "price": 69.73,
-    "rs_rating": 97,
-    "setup": "trend_template_only",
-    "trigger_hint": "triggered",
-    "pattern": "T1 9.6%",
-    "distance_from_pivot_pct": 2.5,
-    "entry": 68.03,
-    "stop": 64.63,
-    "risk_pct": 5.0,
-    "target": 81.64,
-    "support": 61.5,
-    "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 1.084,
-    "breakout_volume_detected": false,
-    "rank_score": 54.1
-   },
-   {
-    "ticker": "ZS",
-    "exchange": "NASDAQ",
-    "industry": "Software - Infrastructure",
-    "price": 275.07,
-    "rs_rating": 97,
-    "setup": "trend_template_only",
-    "trigger_hint": "triggered",
-    "pattern": "T1 32.6%",
-    "distance_from_pivot_pct": 2.69,
-    "entry": 267.87,
-    "stop": 254.48,
-    "risk_pct": 5.0,
-    "target": 321.44,
-    "support": 180.47,
-    "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 1.278,
-    "breakout_volume_detected": false,
-    "rank_score": 54.1
    }
   ]
  },
@@ -788,54 +788,54 @@
   },
   {
    "rank": 4,
-   "industry": "Insurance - Property & Casualty",
-   "sector": "Financial Services",
-   "rs_rating": 97,
-   "rs_rating_1m_ago": 90
-  },
-  {
-   "rank": 5,
    "industry": "Household & Personal Products",
    "sector": "Consumer Defensive",
    "rs_rating": 97,
-   "rs_rating_1m_ago": 93
+   "rs_rating_1m_ago": 96
+  },
+  {
+   "rank": 5,
+   "industry": "Rental & Leasing Services",
+   "sector": "Industrials",
+   "rs_rating": 97,
+   "rs_rating_1m_ago": 84
   },
   {
    "rank": 6,
-   "industry": "Rental & Leasing Services",
-   "sector": "Industrials",
+   "industry": "Lodging",
+   "sector": "Consumer Cyclical",
    "rs_rating": 96,
-   "rs_rating_1m_ago": 83
+   "rs_rating_1m_ago": 90
   },
   {
    "rank": 7,
-   "industry": "Lodging",
-   "sector": "Consumer Cyclical",
+   "industry": "Insurance - Property & Casualty",
+   "sector": "Financial Services",
    "rs_rating": 95,
-   "rs_rating_1m_ago": 90
+   "rs_rating_1m_ago": 94
   },
   {
    "rank": 8,
    "industry": "Healthcare Plans",
    "sector": "Healthcare",
    "rs_rating": 95,
-   "rs_rating_1m_ago": 97
+   "rs_rating_1m_ago": 99
   },
   {
    "rank": 9,
    "industry": "Diagnostics & Research",
    "sector": "Healthcare",
    "rs_rating": 94,
-   "rs_rating_1m_ago": 95
+   "rs_rating_1m_ago": 93
   },
   {
    "rank": 10,
-   "industry": "Apparel Manufacturing",
-   "sector": "Consumer Cyclical",
+   "industry": "Trucking",
+   "sector": "Industrials",
    "rs_rating": 93,
-   "rs_rating_1m_ago": 92
+   "rs_rating_1m_ago": 88
   }
  ],
  "full_report": "latest.json",
- "candidate_tickers": ["A","AAPL","ABBV","ABM","ABNB","ABSI","ACCO","ACEL","ACHC","ADP","ADPT","ADT","AER","AGYS","AHR","AIZ","AJG","ALL","ALLE","ALRM","AMG","AMGN","AMLX","AMPH","AMPL","AMRX","AMZN","ANET","ANF","APD","APLE","APOG","APPF","APPN","ARDT","ARGX","ARQT","ARX","ASC","ASH","ASND","ATEX","ATHM","ATRC","AVNT","AVPT","AWK","AXGN","AXTA","AYA","AZTA","BAM","BATRK","BAX","BB","BBIO","BBY","BDX","BEKE","BEN","BGC","BHC","BHVN","BIIB","BILL","BIP","BJRI","BLCO","BLKB","BLMN","BMBL","BOX","BRO","BRZE","BTSG","BWIN","BWLP","CAH","CARS","CART","CB","CBLL","CBOE","CBRL","CCC","CCEP","CCK","CDNA","CDW","CERT","CGAU","CGON","CHA","CHD","CHEF","CHH","CHYM","CL","CLDT","CMBT","CNI","CNK","CODI","COLD","COLM","CON","CP","CPA","CPAY","CR","CRCT","CRL","CROX","CRWD","CSL","CTAS","CTKB","CUBE","CVLT","CXM","CXT","CXW","CYRX","DBX","DCTH","DD","DDI","DE","DEO","DFIN","DGX","DHR","DIN","DIS","DLTR","DMAC","DOCU","DRH","DRI","DSGX","DUOL","EAT","ECL","EG","EHC","ELAN","ELF","ENR","ETON","EVER","EW","EWTX","EXEL","EXLS","EXPD","EXPO","EXR","FA","FAST","FDS","FLGT","FLYW","FMX","FOSL","FOX","FOXA","FROG","FTDR","FTNT","FTV","FWONA","FWONK","GCMG","GCT","GDYN","GEN","GEO","GFF","GFR","GH","GILD","GKOS","GMAB","GPN","GRDN","GRMN","GSAT","GSL","GTE","GTLB","GWW","HAE","HAS","HCSG","HELE","HG","HGTY","HLT","HMC","HNGE","HOG","HPQ","HQY","HRB","HSHP","HSIC","HST","HUM","HURN","IBN","IBTA","ICLR","IEX","III","IMAX","INCY","INN","INTA","IOT","IRON","IRWD","ITT","J","JLL","JOYY","KIDS","KNSA","KNTK","KO","KOD","KPLT","KSS","KYMR","LAMR","LB","LBRX","LFST","LH","LILA","LILAK","LIN","LIND","LIVN","LLY","LLYVK","LNG","LPG","LTH","LYV","MA","MANH","MAR","MAS","MAX","MBX","MCK","MD","MDLZ","MGNI","MGRC","MHK","MICC","MITK","MMM","MMSI","MO","MOH","MORN","MRNA","MRSH","MRX","MSCI","MSGE","MSGK","MSI","MTCH","MTW","NAT","NATL","NAVN","NDAQ","NDSN","NEO","NET","NSIT","NTSK","NUE","NVRI","NWL","OBIO","OGN","OKTA","OMC","ONC","OPRT","ORKA","OSPN","OSW","OUT","PACS","PAG","PANL","PANW","PAY","PAYC","PAYO","PAYS","PAYX","PBA","PCTY","PD","PDM","PEB","PFGC","PG","PGNY","PI","PK","PKG","PLGO","PLMR","PLSE","PLTR","PRCH","PRTH","PRVA","PSA","PTC","PTGX","PUBM","PVH","QLYS","QNST","R","RACE","RAL","RCEL","RDWR","REGN","RELX","RELY","REPL","RGA","RGEN","RGR","RHP","RLAY","RLI","RLJ","RMNI","RNW","ROIV","ROP","RPD","RPRX","RSG","RSKD","RXO","RYAN","RYTM","RYZ","S","SAIC","SAIL","SB","SBC","SBH","SBUX","SEI","SEIC","SENEA","SENS","SEPN","SG","SGHT","SGMT","SGRY","SHO","SHOP","SIBN","SIGI","SIRI","SJM","SKWD","SKY","SLAB","SLN","SMA","SN","SOLV","SONO","SONY","SPG","SPGI","SPNT","SPOT","STE","STGW","SWBI","SWIM","SWK","SXC","SXT","SYRE","TAC","TAK","TARS","TBBB","TBI","TDC","TDOC","TENB","TFX","TGT","TGTX","THC","THG","TIC","TK","TKNO","TLN","TLS","TMO","TNL","TOST","TPC","TREX","TRGP","TRI","TRMD","TRU","TRUP","TRV","TTC","TTEK","TX","TYL","U","ULCC","UPBD","URI","USFD","V","VAC","VCEL","VCTR","VERX","VIA","VIR","VLTO","VOR","VRDN","VREX","VRNS","VRSN","VRTX","VSTS","VTRS","VYX","WAB","WAT","WELL","WEN","WEX","WHD","WMG","WPP","WTRG","WTS","WTW","WWW","XERS","XHR","XMTR","XNCR","YEXT","ZBH","ZETA","ZIM","ZIP","ZLAB","ZS","ZYME"]
+ "candidate_tickers": ["A","AAPL","ABBV","ABM","ABNB","ABSI","ACCO","ACEL","ACHC","ADP","ADPT","ADT","AER","AGYS","AHR","AIZ","AJG","ALL","ALLE","ALRM","AMG","AMGN","AMLX","AMPH","AMPL","AMRX","AMZN","ANET","ANF","APD","APLE","APOG","APPF","APPN","ARDT","ARGX","ARQT","ARX","ASC","ASH","ASND","ATEX","ATHM","ATRC","AVNT","AVPT","AWK","AXGN","AXTA","AYA","AZTA","BAM","BATRK","BAX","BB","BBIO","BBY","BDX","BEKE","BEN","BGC","BHC","BHVN","BIIB","BILL","BIP","BJRI","BLCO","BLKB","BLMN","BMBL","BOX","BRO","BRZE","BTSG","BWIN","BWLP","CAH","CARS","CART","CB","CBLL","CBOE","CBRL","CCC","CCEP","CCK","CDNA","CDW","CERT","CGAU","CGON","CHA","CHD","CHEF","CHH","CHYM","CL","CLDT","CMBT","CNI","CNK","CODI","COLD","COLM","CON","CP","CPA","CPAY","CR","CRCT","CRL","CROX","CRWD","CSL","CTAS","CTKB","CUBE","CVLT","CXM","CXT","CXW","CYRX","DBX","DCTH","DD","DDI","DE","DEO","DFIN","DGX","DHR","DIN","DIS","DLTR","DMAC","DOCU","DRH","DRI","DSGX","DUOL","EAT","ECL","EG","EHC","ELAN","ELF","ENR","EOLS","ETON","EVER","EW","EWTX","EXEL","EXLS","EXPD","EXPO","EXR","FA","FAST","FDS","FLGT","FLYW","FMX","FOSL","FOX","FOXA","FROG","FTDR","FTNT","FTV","FWONA","FWONK","GCMG","GCT","GDYN","GEN","GEO","GFF","GFR","GH","GILD","GKOS","GMAB","GPN","GRDN","GRMN","GSAT","GSL","GTE","GTLB","GWW","HAE","HAS","HCSG","HELE","HG","HGTY","HLT","HMC","HNGE","HOG","HPQ","HQY","HRB","HSHP","HSIC","HST","HUM","HURN","IBN","IBTA","ICLR","IEX","III","IMAX","IMMR","INCY","INN","INTA","IOT","IRON","IRWD","ITT","J","JLL","JOYY","KIDS","KNSA","KNTK","KO","KOD","KPLT","KSS","KYMR","LAMR","LB","LBRX","LFST","LH","LILA","LILAK","LIN","LIND","LIVN","LLY","LLYVK","LNG","LPG","LTH","LYV","MA","MANH","MAR","MAS","MAX","MBX","MCK","MD","MDLZ","MGNI","MGRC","MHK","MICC","MITK","MMM","MMSI","MO","MOH","MORN","MRNA","MRSH","MRX","MSCI","MSGE","MSGK","MSI","MTCH","MTW","NAT","NATL","NAVN","NDAQ","NDSN","NEO","NET","NSIT","NTSK","NUE","NVRI","NWL","OBIO","OGN","OKTA","OMC","ONC","OPRT","ORKA","OSPN","OSW","OUT","PACS","PAG","PANL","PANW","PAY","PAYC","PAYO","PAYS","PAYX","PBA","PCTY","PD","PDM","PEB","PFGC","PG","PGNY","PI","PK","PKG","PLGO","PLMR","PLSE","PLTR","PRCH","PRTH","PRVA","PSA","PTC","PTGX","PUBM","PVH","QLYS","QNST","R","RACE","RAL","RCEL","RDWR","REGN","RELX","RELY","REPL","RGA","RGEN","RGR","RHP","RLAY","RLI","RLJ","RMNI","RNW","ROIV","ROP","RPD","RPRX","RSG","RSKD","RXO","RYAN","RYTM","RYZ","S","SAIC","SAIL","SB","SBC","SBH","SBUX","SEI","SEIC","SENEA","SENS","SEPN","SG","SGHT","SGMT","SGRY","SHO","SHOP","SIBN","SIGI","SIRI","SJM","SKWD","SKY","SLAB","SLN","SMA","SN","SOLV","SONO","SONY","SPG","SPGI","SPNT","SPOT","STE","STGW","SWBI","SWIM","SWK","SXC","SXT","SYRE","TAC","TAK","TARS","TBBB","TBI","TDC","TDOC","TENB","TFX","TGT","TGTX","THC","THG","TIC","TK","TKNO","TLN","TLS","TMO","TNL","TOST","TPC","TREX","TRGP","TRI","TRMD","TRUP","TRV","TTC","TTEK","TX","TYL","U","ULCC","UPBD","URI","USFD","V","VAC","VCEL","VCTR","VERX","VIA","VIR","VLTO","VOR","VRDN","VREX","VRNS","VRSN","VRTX","VSTS","VTRS","VYX","WAB","WAT","WELL","WEN","WEX","WHD","WMG","WPP","WTRG","WTS","WTW","WWW","XERS","XHR","XMTR","XNCR","YEXT","ZBH","ZETA","ZIM","ZIP","ZLAB","ZS","ZYME"]
 }
