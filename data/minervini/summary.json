@@ -1,12 +1,12 @@
 {
  "schema_version": "1.0",
- "generated_at": "2026-12-15T12:44:25Z",
+ "generated_at": "2026-12-16T11:55:35Z",
  "market": "US",
  "scope": "full",
  "price_date": "2026-12-14",
  "status": "degraded",
  "warnings": [
-  "RS ratings are 5 days old (published 2026-12-10)"
+  "RS ratings are 6 days old (published 2026-12-10)"
  ],
  "sources": {
   "prices": {
@@ -20,7 +20,7 @@
    "url": "https://raw.githubusercontent.com/Fred6725/rs-log/main/output/rs_stocks.csv",
    "as_of": "2026-12-10",
    "commit_date": "2026-12-10T11:29:32Z",
-   "age_days": 5,
+   "age_days": 6,
    "rows": 5997,
    "from_cache": false,
    "dropped_non_us": 0,
@@ -95,9 +95,9 @@
  "universe": {
   "source": "US listings with an RS rating",
   "listed": 5588,
-  "with_rs_rating": 5374,
-  "without_rs_rating": 214,
-  "below_rs_minimum_not_priced": 3637,
+  "with_rs_rating": 5373,
+  "without_rs_rating": 215,
+  "below_rs_minimum_not_priced": 3636,
   "illiquid_on_rs_snapshot_not_priced": 358,
   "priced": 1379,
   "price_data_missing": 0,
@@ -110,7 +110,7 @@
  "trend_template_failures": {
   "note": "Counts among priced stocks only. Stocks failing one criterion are not candidates; they are counted here, not listed.",
   "by_criterion": {
-   "c1_price_above_sma150_and_sma200": 401,
+   "c1_price_above_sma150_and_sma200": 402,
    "c2_sma150_above_sma200": 215,
    "c3_sma200_rising_1_month": 204,
    "c4_sma50_above_sma150_and_sma200": 323,
@@ -124,7 +124,7 @@
    "c2_sma150_above_sma200": 31,
    "c3_sma200_rising_1_month": 8,
    "c4_sma50_above_sma150_and_sma200": 43,
-   "c5_price_above_sma50": 136,
+   "c5_price_above_sma50": 135,
    "c6_price_25pct_above_52w_low": 10,
    "c7_price_within_25pct_of_52w_high": 11,
    "c8_rs_rating_70_plus": 0
@@ -240,7 +240,7 @@
     "target": 37.06,
     "support": 19.64,
     "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 1.851,
+    "volume_dry_up_ratio": 1.85,
     "breakout_volume_detected": false,
     "rank_score": 54.5
    },
