@@ -1,12 +1,12 @@
 {
  "schema_version": "1.0",
- "generated_at": "2026-12-22T11:54:24Z",
+ "generated_at": "2026-12-23T11:53:01Z",
  "market": "US",
  "scope": "full",
  "price_date": "2026-12-21",
  "status": "degraded",
  "warnings": [
-  "RS ratings are 12 days old (published 2026-12-10)"
+  "RS ratings are 13 days old (published 2026-12-10)"
  ],
  "sources": {
   "prices": {
@@ -20,7 +20,7 @@
    "url": "https://raw.githubusercontent.com/Fred6725/rs-log/main/output/rs_stocks.csv",
    "as_of": "2026-12-10",
    "commit_date": "2026-12-10T11:29:32Z",
-   "age_days": 12,
+   "age_days": 13,
    "rows": 5997,
    "from_cache": false,
    "dropped_non_us": 0,
@@ -94,10 +94,10 @@
  },
  "universe": {
   "source": "US listings with an RS rating",
-  "listed": 5583,
-  "with_rs_rating": 5363,
+  "listed": 5582,
+  "with_rs_rating": 5362,
   "without_rs_rating": 220,
-  "below_rs_minimum_not_priced": 3630,
+  "below_rs_minimum_not_priced": 3629,
   "illiquid_on_rs_snapshot_not_priced": 356,
   "priced": 1377,
   "price_data_missing": 0,
@@ -218,7 +218,7 @@
     "target": 105.66,
     "support": 83.45,
     "structure_wider_than_max_risk": true,
-    "volume_dry_up_ratio": 1.045,
+    "volume_dry_up_ratio": 1.042,
     "breakout_volume_detected": false,
     "rank_score": 68.1
    },
